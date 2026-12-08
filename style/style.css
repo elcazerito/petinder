@@ -1,0 +1,31 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+
+    background: linear-gradient(45deg, #00ffff, #ff8000, #fd1d1d, #833ab4, #00ffff, #ff8000, #fd1d1d, #833ab4, #00ffff);
+    background-size: 300% 300%;
+    animation: movingBackground 8s infinite linear;
+}
+
+.content {
+    display: grid;
+    gap: .25rem;
+    text-align: center;
+
+    background-color: white;
+    padding: .25rem;
+    border-radius: .25rem;
+}
+
+@keyframes movingBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}

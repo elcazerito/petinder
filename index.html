@@ -1,81 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-
-<head>
-    <title>Pet Generator</title>
+  <head>
+    <title>Petinder</title>
     <meta charset="UTF-8" />
-</head>
+    <link rel="stylesheet" href="style/style.css" />
+  </head>
 
-<body>
+  <body>
     <div class="content">
-        <h1 id="pet-title"></h1>
-        <div id="pet-area"></div>
+      <h1 id="pet-title"></h1>
+      <div id="pet-area"></div>
     </div>
 
+    <script src="scripts/loadPet.js"></script>
     <script>
-        const area = document.getElementById("pet-area");
-
-        const seed = Boolean(Math.round(Math.random()));
-
-        async function getPet() {
-            let url = "https://api.the" + (seed ? "cat" : "dog") + "api.com/v1/images/search";
-            document.getElementById("pet-title").textContent = "Image de " + (seed ? "chat" : "chien") + ": ";
-            let rep;
-
-            try {
-                const response = await fetch(url);
-
-                const data = await response.json();
-
-                rep = document.createElement("img");
-                rep.src = data[0].url;
-                rep.id = data[0].id;
-                rep.height = data[0].height;
-                rep.width = data[0].width;
-
-            } catch (error) {
-                rep = document.createElement("p");
-                rep.textContent = "Erreur fetch";
-            }
-
-            area.appendChild(rep);
-        }
-
-        window.addEventListener("load", getPet);
+      const area = document.getElementById("pet-area");
+      window.addEventListener("load", () => getPet(area));
     </script>
-
-    <style>
-        body{
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-
-            background: linear-gradient(45deg, #00ffff, #ff8000, #fd1d1d, #833ab4, #00ffff, #ff8000, #fd1d1d, #833ab4, #00ffff);
-            background-size: 300% 300%;
-            animation: movingBackground 8s infinite linear;
-        }
-
-        .content {
-            display: grid;
-            gap: .25rem;
-            text-align: center;
-
-            background-color: white;
-            padding: .25rem;
-            border-radius: .25rem;
-        }
-
-        @keyframes movingBackground {
-            0% {
-                background-position: 0% 50%;
-            }
-            100% {
-                background-position: 100% 50%;
-            }
-        }
-    </style>
-</body>
-
+  </body>
 </html>
